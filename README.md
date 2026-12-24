@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/hero.svg?v=28a49a35aa" width="100%" alt="ZAICK.NET — Qui mi ci sono impaperato parecchio.">
+<img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/hero.svg?v=f23320b80e" width="100%" alt="ZAICK.NET — Qui mi ci sono impaperato parecchio.">
 
 <img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/stagno.svg?v=0f9bf0a860" width="100%" alt="">
 
@@ -12,12 +12,12 @@
 
 <!-- Le card qui sotto le rigenera da sola la Action "Papere": non modificarle a mano. -->
 <!-- PAPERE:START -->
-<a href="https://github.com/Zaick99/DuckNote"><img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/card-ducknote.svg?v=ee3e66d187" width="420" alt="DuckNote"></a>
-<a href="https://github.com/Zaick99/KGet"><img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/card-kget.svg?v=4b9ad8fb8a" width="420" alt="KGet"></a>
-<a href="https://github.com/Zaick99/soundstick"><img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/card-soundstick.svg?v=e4c3de2c70" width="420" alt="soundstick"></a>
-<a href="https://github.com/Zaick99/hermes-ssh-environments"><img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/card-hermes-ssh-environments.svg?v=4f57b3952f" width="420" alt="hermes-ssh-environments"></a>
-<a href="https://github.com/Zaick99/DuckPrinter"><img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/card-duckprinter.svg?v=55f1d1a675" width="420" alt="DuckPrinter"></a>
-<a href="https://github.com/Zaick99/ZAchievements"><img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/card-zachievements.svg?v=38413e0eef" width="420" alt="ZAchievements"></a>
+<a href="https://github.com/Zaick99/DuckNote"><img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/card-ducknote.svg?v=90379fe0d7" width="420" alt="DuckNote"></a>
+<a href="https://github.com/Zaick99/KGet"><img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/card-kget.svg?v=724bf574cb" width="420" alt="KGet"></a>
+<a href="https://github.com/Zaick99/soundstick"><img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/card-soundstick.svg?v=bb3772bd6f" width="420" alt="soundstick"></a>
+<a href="https://github.com/Zaick99/hermes-ssh-environments"><img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/card-hermes-ssh-environments.svg?v=06c4681d42" width="420" alt="hermes-ssh-environments"></a>
+<a href="https://github.com/Zaick99/DuckPrinter"><img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/card-duckprinter.svg?v=b11cb67c56" width="420" alt="DuckPrinter"></a>
+<a href="https://github.com/Zaick99/ZAchievements"><img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/card-zachievements.svg?v=b55524b7c6" width="420" alt="ZAchievements"></a>
 <!-- PAPERE:END -->
 
 <sub>Fatte a mano, una per una, con tantissimo amore.<br>
@@ -25,7 +25,7 @@ Scegline una, ma trattala bene: si affezionano in fretta.</sub>
 
 <img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/sigillo.svg?v=767442a3f6" width="100%" alt="">
 
-<img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/tools.svg?v=c28377570f" width="100%" alt="Gli attrezzi del mestiere: C#, .NET, Rust, PowerShell, Visual Studio, VS Code, Git, GitHub Actions, Windows, Markdown, Steam">
+<img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/tools.svg?v=94bc969802" width="100%" alt="Gli attrezzi del mestiere: C#, .NET, Rust, PowerShell, Visual Studio, VS Code, Git, GitHub Actions, Windows, Markdown, Steam">
 
 <img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/stagno.svg?v=0f9bf0a860" width="100%" alt="">
 
@@ -43,7 +43,7 @@ Ogni stella su quel grafico ha un nome. Aggiungi il tuo e la linea sale.</sub>
 
 <br><br>
 
-<img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/finale.svg?v=5bf9dd62af" width="100%" alt="Ti è piaciuto lo spettacolo? Applausi, prego!">
+<img src="https://raw.githubusercontent.com/Zaick99/Zaick99/main/assets/finale.svg?v=71ebf1d91e" width="100%" alt="Ti è piaciuto lo spettacolo? Applausi, prego!">
 
 <br>
 
