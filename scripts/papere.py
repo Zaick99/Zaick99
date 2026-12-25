@@ -234,16 +234,16 @@ def tag(d, x, y, s, anchor='start'):
 
 def hero():
     W, H = 1000, 340
-    d = Doc(W, H, 'ZAICK.NET — Qui mi ci sono impaperato parecchio.')
+    d = Doc(W, H, 'ZAICK.NET — I may have gotten a little carried away with the ducks.')
     clip, bgr = frame(W, H)
     d.add(bgr)
     d.add(f'<g clip-path="url(#clip)">{band(W, H)}{floaters(W, H, 16, 7)}</g>')
-    tag(d, 56, 96, 'benvenuto, benvenuto!')
+    tag(d, 56, 96, 'welcome, welcome!')
     d.text(54, 192, 'ZAICK', 'display', 92, BONE)
     d.text(54 + width('ZAICK', 'display', 92), 192, '.NET', 'display', 92, YELLOW)
-    d.text(56, 238, 'Ah, un visitatore! Entra, entra, fai come fossi a casa tua.', 'body', 17, MUTED)
-    d.text(56, 264, 'Solo una cosa: non toccare le papere, sono in ordine. Più o meno.', 'body', 17, MUTED)
-    d.text(56, 300, 'Qui mi ci sono impaperato parecchio.', 'bold', 18, BONE)
+    d.text(56, 238, 'Oh, a visitor! Come in, come in, make yourself at home.', 'body', 17, MUTED)
+    d.text(56, 264, 'Just one thing: don’t touch the ducks, they’re in order. More or less.', 'body', 17, MUTED)
+    d.text(56, 300, 'I may have gotten a little carried away with the ducks.', 'bold', 18, BONE)
     # Teschio e papera grandi che si girano intorno, come una coppia sulla pista da ballo.
     cx, cy, R, T = 818, 172, 72, 14
     d.add(f'<radialGradient id="spot"><stop offset="0" stop-color="{YELLOW}" stop-opacity=".18"/>'
@@ -330,11 +330,11 @@ def tools():
         curw += (gap if len(cur) > 1 else 0) + cw
     rows.append((cur, curw))
     H = 110 + len(rows) * (chh + gap) + 70
-    d = Doc(W, H, 'Gli attrezzi del mestiere: ' + ', '.join(c for c, _ in chips), sprites=False)
+    d = Doc(W, H, 'Tools of the trade: ' + ', '.join(c for c, _ in chips), sprites=False)
     d.add(f'<rect x="10" y="10" width="{W-20}" height="{H-20}" rx="16" fill="{INK}"/>')
     d.add(f'<rect x="1" y="1" width="{W-20}" height="{H-20}" rx="16" fill="{PANEL}" stroke="{LINE}" stroke-width="2"/>')
     cxm = (W - 20) / 2
-    tag(d, cxm, 50, 'gli attrezzi del mestiere', 'middle')
+    tag(d, cxm, 50, 'tools of the trade', 'middle')
     y = 74
     for row, rw in rows:
         x = cxm - rw / 2
@@ -345,22 +345,22 @@ def tools():
             x += cw + gap
         y += chh + gap
     d.add(f'<line x1="60" y1="{y+14}" x2="{W-80}" y2="{y+14}" stroke="{LINE}" stroke-dasharray="4 5"/>')
-    d.text(cxm, y + 46, 'Ogni artista ha i suoi pennelli. I miei, ogni tanto, fanno quack.', 'body', 16, MUTED, 'middle',
+    d.text(cxm, y + 46, 'Every artist has their brushes. Mine quack, every now and then.', 'body', 16, MUTED, 'middle',
            extra=' font-style="italic"')
     return d.render()
 
 
 def finale():
     W, H = 1000, 270
-    d = Doc(W, H, 'Ti è piaciuto lo spettacolo? Applausi, prego!')
+    d = Doc(W, H, 'Did you enjoy the show? Applause, please!')
     clip, bgr = frame(W, H)
     d.add(bgr)
     d.add(f'<g clip-path="url(#clip)">{band(W, H, 16, .6)}{floaters(W, H, 12, 21, sizes=(22, 60))}</g>')
-    tag(d, W / 2, 62, 'gran finale', 'middle')
-    d.text(W / 2, 122, 'Ti è piaciuto lo spettacolo?', 'display', 44, BONE, 'middle')
-    d.text(W / 2, 174, 'Applausi, prego!', 'display', 44, YELLOW, 'middle')
-    d.text(W / 2, 214, 'Se una delle mie papere ti ha strappato un sorriso, lasciale una stella.', 'body', 16, MUTED, 'middle')
-    d.text(W / 2, 238, 'Non è vanità, è riconoscenza. Va bene, è anche un po’ di vanità.', 'body', 16, MUTED, 'middle')
+    tag(d, W / 2, 62, 'grand finale', 'middle')
+    d.text(W / 2, 122, 'Did you enjoy the show?', 'display', 44, BONE, 'middle')
+    d.text(W / 2, 174, 'Applause, please!', 'display', 44, YELLOW, 'middle')
+    d.text(W / 2, 214, 'If one of my ducks made you smile, leave it a star.', 'body', 16, MUTED, 'middle')
+    d.text(W / 2, 238, 'It’s not vanity, it’s gratitude. Fine, it’s a little bit of vanity.', 'body', 16, MUTED, 'middle')
     return d.render(clip)
 
 
@@ -494,7 +494,7 @@ def build_cards():
     links = []
     keep = set()
     for i, r in enumerate(repos):
-        desc = overrides.get(r['name'].lower()) or r.get('description') or 'Questa è timida: non ha ancora detto una parola.'
+        desc = overrides.get(r['name'].lower()) or r.get('description') or 'This one’s shy: it hasn’t said a word yet.'
         icon = find_icon(r['name'], r.get('default_branch') or 'HEAD')
         fname = f'card-{slug(r["name"])}.svg'
         (ASSETS / fname).write_text(card(r['name'], desc, icon, i))
