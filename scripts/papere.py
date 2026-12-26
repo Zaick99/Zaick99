@@ -371,6 +371,7 @@ ICON_EXTS = {'png': 4, 'svg': 4, 'webp': 4, 'ico': 3, 'jpg': 2, 'jpeg': 2, 'gif'
 GOOD_DIRS = {'docs', 'doc', 'assets', 'asset', 'images', 'image', 'img', 'icons', 'icon', 'public', 'static',
              'resources', 'res', 'media', '.github', 'logo', 'branding'}
 SKIP = re.compile(r'(^|/)(node_modules|vendor|dist|build|bin|obj|packages|\.git|tests?|__tests__|screenshots?|readme)(/|$)', re.I)
+NOT_ICON = re.compile(r'screen|preview|banner|demo|example|sample|readme|cover|hero|social|diagram|chart|graph', re.I)
 FALLBACK_PATHS = ['assets/icon.png', 'docs/icon.png', 'assets/icon.ico', 'assets/app.ico', 'icon.png', 'icon.ico',
                   'favicon.ico', 'assets/duck.ico', 'assets/logo.png', 'logo.png']
 
@@ -391,9 +392,18 @@ def rank_icons(tree, repo):
         if ext not in ICON_EXTS or ext == 'svg':   # gli SVG di terzi non si possono incorporare con sicurezza
             continue
         base = re.sub(r'([-_.@]?(\d+x\d+|\d+|small|large|dark|light|round|square|foreground|background|2x|3x))+$', '', stem.lower())
-        if base not in names:
+        folder = parts[-2].lower() if len(parts) > 1 else ''
+        if base in names:
+            score = 100 - names.index(base) * 5 + ICON_EXTS[ext] * 3 - (len(parts) - 1) * 4
+        elif (folder in GOOD_DIRS or len(parts) == 1) and not NOT_ICON.search(stem):
+            # nessun nome da icona: un'immagine in assets/, docs/ o nella radice può comunque essere il logo
+            # (per esempio assets/zaick-linux.png); vale meno, e passa solo se è quadrata
+            words = set(re.split(r'[-_. ]+', repo.lower())) | {'zaick'}
+            score = 40 + ICON_EXTS[ext] * 3 - (len(parts) - 1) * 4
+            if words & set(re.split(r'[-_. ]+', stem.lower())):
+                score += 15
+        else:
             continue
-        score = 100 - names.index(base) * 5 + ICON_EXTS[ext] * 3 - (len(parts) - 1) * 4
         if len(parts) > 1 and parts[-2].lower() in GOOD_DIRS:
             score += 6
         if re.search(r'256|512|1024', file):
@@ -415,8 +425,21 @@ def open_image(raw):
         return None
 
 
+_icons_file = HERE / 'icone.json'
+ICON_OVERRIDES = {k.lower(): v for k, v in json.loads(_icons_file.read_text()).items() if not k.startswith('_')} if _icons_file.exists() else {}
+
+
 def find_icon(repo, branch):
-    """Prima immagine quadrata tra le candidate; un logo largo di solito ha il nome scritto accanto."""
+    """Prima immagine quadrata tra le candidate; un logo largo di solito ha il nome scritto accanto.
+    In scripts/icone.json si può indicare a mano l'icona di una repo: un percorso dentro la repo o un URL."""
+    manual = ICON_OVERRIDES.get(repo.lower())
+    if manual:
+        url = manual if manual.startswith('https://') else f'{RAW}/{urllib.parse.quote(repo)}/{urllib.parse.quote(branch)}/' + urllib.parse.quote(manual)
+        raw = fetch(url)
+        im = open_image(raw) if raw else None
+        if im:
+            return im
+        print(f'  icona indicata per {repo} non trovata: {manual}')
     tree = api_json(f'/repos/{USER}/{urllib.parse.quote(repo)}/git/trees/{urllib.parse.quote(branch)}?recursive=1')
     candidates = rank_icons(tree.get('tree', []), repo) if tree else FALLBACK_PATHS
     wide = None
