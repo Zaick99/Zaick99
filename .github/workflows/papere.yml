@@ -1,10 +1,10 @@
 name: Papere
 
-# Ogni giorno (e quando lo lanci a mano) rilegge le repo pubbliche
-# e rigenera le card del README: un progetto nuovo compare da solo.
+# Ogni ora (e quando lo lanci a mano) rilegge le repo pubbliche e rigenera
+# le card e il grafico delle stelle: un progetto nuovo compare entro un'ora.
 on:
   schedule:
-    - cron: '17 4 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
   push:
     branches: [main]

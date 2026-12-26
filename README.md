@@ -31,12 +31,14 @@ Pick one, but treat it well: they get attached quickly.</sub>
 
 ### Look at that line.
 
+<!-- STELLE:START -->
 <a href="https://star-history.com/#zaick99/ducknote&zaick99/zachievements&Date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=zaick99/ducknote,zaick99/zachievements&type=Date&theme=dark">
     <img src="https://api.star-history.com/svg?repos=zaick99/ducknote,zaick99/zachievements&type=Date" alt="Star history" width="680">
   </picture>
 </a>
+<!-- STELLE:END -->
 
 <sub><b>Majestic. Simply majestic.</b><br>
 Every star on that chart has a name. Add yours and the line goes up.</sub>

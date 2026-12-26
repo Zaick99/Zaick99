@@ -490,7 +490,7 @@ def build_cards():
     repos = load_repos()
     if not repos:
         print('Nessuna repo letta da GitHub: le card restano come sono.')
-        return None
+        return None, []
     links = []
     keep = set()
     for i, r in enumerate(repos):
@@ -504,15 +504,32 @@ def build_cards():
     for old in ASSETS.glob('card-*.svg'):
         if old.name not in keep:
             old.unlink()
-    return '\n'.join(links)
+    return '\n'.join(links), repos
 
 
-def update_readme(block):
+def update_readme(block, marker='PAPERE'):
     readme = ROOT / 'README.md'
     text = readme.read_text()
-    new = re.sub(r'(<!-- PAPERE:START -->).*?(<!-- PAPERE:END -->)', lambda m: m.group(1) + '\n' + block + '\n' + m.group(2), text, flags=re.S)
+    pat = rf'(<!-- {marker}:START -->).*?(<!-- {marker}:END -->)'
+    new = re.sub(pat, lambda m: m.group(1) + '\n' + block + '\n' + m.group(2), text, flags=re.S)
     if new != text:
         readme.write_text(new)
+
+
+STAR_MAX = 8
+
+
+def star_chart(repos):
+    """Grafico delle stelle con le repo più stellate (fork esclusi), così segue i progetti nuovi da solo."""
+    own = [r for r in repos if not r.get('fork') and r.get('stargazers_count', 0) > 0] or repos
+    top = sorted(own, key=lambda r: (-r.get('stargazers_count', 0), r['name'].lower()))[:STAR_MAX]
+    names = [f'{USER.lower()}/{r["name"].lower()}' for r in top]
+    page = 'https://star-history.com/#' + '&'.join(names) + '&Date'
+    api = 'https://api.star-history.com/svg?repos=' + ','.join(names) + '&type=Date'
+    return (f'<a href="{page}">\n  <picture>\n'
+            f'    <source media="(prefers-color-scheme: dark)" srcset="{api}&theme=dark">\n'
+            f'    <img src="{api}" alt="Star history" width="680">\n'
+            f'  </picture>\n</a>')
 
 
 def stamp_versions():
@@ -540,9 +557,10 @@ def main():
         if not only_cards:
             (ASSETS / name).write_text(fn())
             print('scritto', name)
-    block = build_cards()
+    block, repos = build_cards()
     if block:
         update_readme(block)
+        update_readme(star_chart(repos), 'STELLE')
     stamp_versions()
 
 
