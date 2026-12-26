@@ -452,7 +452,11 @@ def card(name, desc, icon, index):
         kind = ['sk1', 'dk', 'sk2'][index % 3]
         d.add(sprite(kind, ix + I / 2, iy + I / 2, 58, 0, .45))
     tx = ix + I + 22
-    d.text(tx, iy + 30, fit(name, 'display', 25, cw - tx - 40), 'display', 25, BONE)
+    # i nomi lunghi si rimpiccioliscono finché ci stanno, e solo sotto i 16 px vengono accorciati
+    nsize, room = 25, cw - tx - 40
+    while nsize > 16 and width(name, 'display', nsize) > room:
+        nsize -= 1
+    d.text(tx, iy + 30, fit(name, 'display', nsize, room), 'display', nsize, BONE)
     lines = wrap(desc, 'body', 15, cw - tx - 24)
     if len(lines) > 4:
         lines = lines[:3] + [fit(' '.join(lines[3:]), 'body', 15, cw - tx - 24)]
