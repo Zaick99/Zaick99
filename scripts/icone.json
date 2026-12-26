@@ -1,4 +1,5 @@
 {
   "_come": "Icona da usare per una repo quando quella trovata da sola non va bene: un percorso dentro la repo (es. assets/logo.png) o un URL https. PNG, JPG, WEBP o ICO.",
+  "DuckTerm": "assets/duck-light.png",
   "linux-zabbix-collector": "assets/zaick-linux.png"
 }
