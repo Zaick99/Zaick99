@@ -45,7 +45,7 @@ jobs:
             echo "Nessuna papera nuova."
             exit 0
           fi
-          git config user.name "papere-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Zaick99"
+          git config user.email "203880658+Zaick99@users.noreply.github.com"
           git commit -m "Aggiorna le papere"
           git push
